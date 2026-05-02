@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useState, useEffect, useRef, useCallback } from 'react';
-import { Play, Pause, RotateCcw, Box, Activity, Globe, ChevronRight, Lock, Unlock, MousePointer2, User, Atom, AlertCircle, CheckCircle2, PanelLeftClose, SlidersHorizontal, X, Undo2, LayoutDashboard, Moon, Sun, ArrowLeft, Save, Download, Trash2, Archive, ShieldCheck, ChevronDown, LogOut, Info, Check, FolderPlus, MoreHorizontal, Pencil } from 'lucide-react';
+import { Play, Pause, RotateCcw, Box, Activity, Globe, ChevronRight, Lock, Unlock, MousePointer2, User, Atom, AlertCircle, CheckCircle2, PanelLeftClose, SlidersHorizontal, X, Undo2, LayoutDashboard, Moon, Sun, ArrowLeft, Save, Download, Trash2, Archive, ShieldCheck, ChevronDown, LogOut, Info, Check, FolderPlus, MoreHorizontal, Pencil, Gauge } from 'lucide-react';
 import { Capacitor } from '@capacitor/core';
 import { App as CapacitorApp } from '@capacitor/app';
 import { PhysicsEngine } from './services/PhysicsEngine';
@@ -73,6 +73,7 @@ const isTouchLikeViewport = () => {
 
 const DistributionCharts = lazy(() => import('./components/DistributionCharts'));
 const StackedResults = lazy(() => import('./components/StackedResults'));
+const AdiabaticInstrumentDemo = lazy(() => import('./components/AdiabaticInstrumentDemo'));
 
 const ChartPanelFallback: React.FC<{ heightClass: string }> = ({ heightClass }) => (
   <div className="w-full animate-pulse rounded-panel border border-slate-200/80 bg-white/90 p-4 shadow-[0_18px_45px_-34px_rgba(15,23,42,0.35)] dark:border-slate-800/80 dark:bg-slate-950/75">
@@ -96,6 +97,16 @@ const ChartPanelFallback: React.FC<{ heightClass: string }> = ({ heightClass }) 
         />
       ))}
       </div>
+    </div>
+  </div>
+);
+
+const ExperimentPanelFallback: React.FC = () => (
+  <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1.08fr)_minmax(360px,0.92fr)]">
+    <div className="h-[420px] animate-pulse rounded-panel border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-900" />
+    <div className="space-y-4">
+      <div className="h-44 animate-pulse rounded-panel border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-900" />
+      <div className="h-56 animate-pulse rounded-panel border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-900" />
     </div>
   </div>
 );
@@ -2033,6 +2044,20 @@ function App() {
                    </div>
                 </CollapsibleCard>
             )}
+
+            <CollapsibleCard
+                title={t.adiabatic.cardTitle}
+                icon={<Gauge size={18} className="text-violet-500 dark:text-violet-300" />}
+                t={t}
+                className="border-slate-200 shadow-sm bg-white overflow-visible"
+                contentClassName="p-3 md:p-4"
+                expandText={t.common.expandDetails}
+                supportsHover={isDesktopLike}
+            >
+                <Suspense fallback={<ExperimentPanelFallback />}>
+                    <AdiabaticInstrumentDemo t={t} isDarkMode={isDarkMode} supportsHover={isDesktopLike} />
+                </Suspense>
+            </CollapsibleCard>
 
             {(showResultsPlaceholder || showFinalResults) && (
               <div className={showFinalResults ? 'animate-slide-up' : ''}>
