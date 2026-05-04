@@ -1203,12 +1203,16 @@ const WorkbenchStudioPrototype: React.FC = () => {
       }
     }
 
-    const stats = runtime.engine.getStats();
+    const provisionalStats = runtime.engine.getStats();
+    const finished = provisionalStats.phase === 'finished';
+    if (finished) {
+      runtime.engine.flushPressureMeasurement();
+    }
+    const stats = finished ? runtime.engine.getStats() : provisionalStats;
     const particles = snapshotParticles(runtime.engine);
     runtime.frameCount += 1;
     const shouldRefreshChart = runtime.frameCount % 5 === 0 || stats.phase === 'finished';
     const chartData = shouldRefreshChart ? runtime.engine.getHistogramData(false) : file.chartData;
-    const finished = stats.phase === 'finished';
     const finalChartData = finished ? runtime.engine.getHistogramData(true) : file.finalChartData;
 
     updateFileById(file.id, (currentFile) => {
@@ -1259,12 +1263,16 @@ const WorkbenchStudioPrototype: React.FC = () => {
       }
     }
 
-    const stats = runtime.engine.getStats();
+    const provisionalStats = runtime.engine.getStats();
+    const finished = provisionalStats.phase === 'finished';
+    if (finished) {
+      runtime.engine.flushPressureMeasurement();
+    }
+    const stats = finished ? runtime.engine.getStats() : provisionalStats;
     const particles = snapshotParticles(runtime.engine);
     runtime.frameCount += 1;
     const shouldRefreshChart = runtime.frameCount % 5 === 0 || stats.phase === 'finished';
     const chartData = shouldRefreshChart ? runtime.engine.getHistogramData(false) : file.chartData;
-    const finished = stats.phase === 'finished';
 
     if (!finished) {
       const latestPressureSummary = runtime.engine.getPressureMeasurementSummary();
@@ -1285,7 +1293,6 @@ const WorkbenchStudioPrototype: React.FC = () => {
       return;
     }
 
-    runtime.engine.flushPressureMeasurement();
     const latestPressureSummary = runtime.engine.getPressureMeasurementSummary();
     const recordedPoint = createIdealGasExperimentPoint(file.relation, file.activeParams, latestPressureSummary);
 
@@ -3362,7 +3369,7 @@ const WorkbenchStudioPrototype: React.FC = () => {
         <div><span>Scan</span><strong>{formatMetric(relationValue, activeFile.relation === 'pn' ? 0 : 3)}</strong></div>
         <div><span>Measured P</span><strong>{formatMaybeMetric(summary?.meanPressure, 4)}</strong></div>
         <div><span>Ideal P</span><strong>{formatMaybeMetric(summary?.meanIdealPressure, 4)}</strong></div>
-        <div><span>Gap</span><strong>{summary?.relativeGap === null || summary?.relativeGap === undefined ? '--' : `${formatMetric(summary.relativeGap * 100, 2)}%`}</strong></div>
+        <div><span>Gap</span><strong>{summary?.relativeGap === null || summary?.relativeGap === undefined ? '--' : `${formatMetric(summary.relativeGap, 2)}%`}</strong></div>
         <div><span>Verdict</span><strong>{analysis?.verdictState ?? 'insufficient'}</strong></div>
         <div><span>State</span><strong>{activeFile.needsReset ? 'will apply on Start' : activeFile.runState}</strong></div>
       </div>
@@ -3377,7 +3384,7 @@ const WorkbenchStudioPrototype: React.FC = () => {
             <div title="Mean temperature"><span>T</span><strong>{formatMaybeMetric(activeFile.latestPressureSummary?.meanTemperature ?? activeFile.stats.temperature)}</strong></div>
             <div title="Measured pressure"><span>Measured P</span><strong>{formatMaybeMetric(activeFile.latestPressureSummary?.meanPressure ?? activeFile.stats.pressure, 4)}</strong></div>
             <div title="Ideal pressure"><span>Ideal P</span><strong>{formatMaybeMetric(activeFile.latestPressureSummary?.meanIdealPressure, 4)}</strong></div>
-            <div title="Relative gap"><span>Gap</span><strong>{activeFile.latestPressureSummary?.relativeGap === null || activeFile.latestPressureSummary?.relativeGap === undefined ? '--' : `${formatMetric(activeFile.latestPressureSummary.relativeGap * 100, 2)}%`}</strong></div>
+            <div title="Relative gap"><span>Gap</span><strong>{activeFile.latestPressureSummary?.relativeGap === null || activeFile.latestPressureSummary?.relativeGap === undefined ? '--' : `${formatMetric(activeFile.latestPressureSummary.relativeGap, 2)}%`}</strong></div>
             <div title="Active relation"><span>Relation</span><strong>{getRelationLabel(activeFile.relation)}</strong></div>
             <div title="Sampling progress"><span>Progress</span><strong>{formatPercent(activeFile.stats.progress)}</strong></div>
           </>
@@ -3472,7 +3479,7 @@ const WorkbenchStudioPrototype: React.FC = () => {
                     <td>{formatMetric(point.meanTemperature, 3)}</td>
                     <td>{formatMetric(point.meanPressure, 5)}</td>
                     <td>{formatMetric(point.idealPressure, 5)}</td>
-                    <td>{formatMetric(point.relativeGap * 100, 2)}%</td>
+                    <td>{formatMetric(point.relativeGap, 2)}%</td>
                     <td>{new Date(point.timestamp).toLocaleTimeString('en-GB', { hour12: false })}</td>
                     <td>{renderIdealPointRemoveAction(point)}</td>
                   </tr>

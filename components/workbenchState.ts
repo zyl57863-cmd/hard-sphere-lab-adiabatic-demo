@@ -122,6 +122,7 @@ export const createIdleStats = (): SimulationStats => ({
   time: 0,
   temperature: 0,
   pressure: 0,
+  idealPressure: 0,
   meanSpeed: 0,
   rmsSpeed: 0,
   isEquilibrated: false,

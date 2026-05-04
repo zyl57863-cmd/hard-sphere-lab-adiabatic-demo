@@ -450,7 +450,9 @@ export class PhysicsEngine {
   public getStats(): SimulationStats {
     const totalEnergy = this.particles.reduce((s, p) => s + p.energy, 0);
     const temp = this.params.N > 0 ? (2 * totalEnergy) / (3 * this.params.N * this.params.k) : 0;
-    const pressure = (this.params.N * this.params.k * temp) / Math.pow(this.params.L, 3);
+    const idealPressure = this.getIdealPressureFromTemperature(temp);
+    const pressureSummary = this.getPressureMeasurementSummary();
+    const pressure = pressureSummary.meanPressure ?? pressureSummary.latestPressure;
     const speeds = this.particles.map(p => p.speed);
     
     const meanSpeed = this.params.N > 0 ? speeds.reduce((a, b) => a + b, 0) / this.params.N : 0;
@@ -474,6 +476,7 @@ export class PhysicsEngine {
       time: this.time,
       temperature: temp,
       pressure,
+      idealPressure,
       meanSpeed,
       rmsSpeed,
       isEquilibrated: this.time >= this.params.equilibriumTime,

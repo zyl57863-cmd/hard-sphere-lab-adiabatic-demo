@@ -38,7 +38,8 @@ export interface Particle {
 export interface SimulationStats {
   time: number;
   temperature: number;
-  pressure: number;
+  pressure: number; // Measured from wall momentum transfer
+  idealPressure: number; // Theoretical NkT/V reference
   meanSpeed: number;
   rmsSpeed: number;
   isEquilibrated: boolean;
