@@ -34,12 +34,31 @@ export interface Particle {
 export interface SimulationStats {
   time: number;
   temperature: number;
-  pressure: number;
+  pressure: number; // Measured from wall momentum transfer
+  idealPressure: number; // Theoretical NkT/V reference
   meanSpeed: number;
   rmsSpeed: number;
   isEquilibrated: boolean;
   progress: number; // 0 to 1 based on the current phase duration
   phase: 'idle' | 'equilibrating' | 'collecting' | 'finished';
+}
+
+export interface PressureWindowPoint {
+  time: number;
+  duration: number;
+  measuredPressure: number;
+  idealPressure: number;
+  isCollectionWindow: boolean;
+}
+
+export interface PressureMeasurementSummary {
+  latestPressure: number;
+  meanPressure: number | null;
+  meanIdealPressure: number | null;
+  meanTemperature: number | null;
+  relativeGap: number | null;
+  sampleCount: number;
+  history: PressureWindowPoint[];
 }
 
 export interface HistogramBin {
