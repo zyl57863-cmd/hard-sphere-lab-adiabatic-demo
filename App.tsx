@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useState, useEffect, useRef, useCallback } from 'react';
-import { Play, Pause, RotateCcw, Box, Activity, Globe, ChevronRight, Lock, Unlock, MousePointer2, User, Atom, AlertCircle, CheckCircle2, PanelLeftClose, SlidersHorizontal, X, Undo2, LayoutDashboard, Moon, Sun, ArrowLeft, Save, Download, Trash2, Archive, ShieldCheck, ChevronDown, LogOut, Info, Check, FolderPlus, MoreHorizontal, Pencil, Gauge } from 'lucide-react';
+import { Play, Pause, RotateCcw, Box, Activity, Globe, ChevronRight, Lock, Unlock, MousePointer2, User, Atom, AlertCircle, CheckCircle2, PanelLeftClose, SlidersHorizontal, X, Undo2, LayoutDashboard, Moon, Sun, ArrowLeft, Save, Download, Trash2, Archive, ShieldCheck, ChevronDown, LogOut, Info, Check, FolderPlus, MoreHorizontal, Pencil, Gauge, HelpCircle } from 'lucide-react';
 import { Capacitor } from '@capacitor/core';
 import { App as CapacitorApp } from '@capacitor/app';
 import { PhysicsEngine } from './services/PhysicsEngine';
@@ -309,6 +309,7 @@ function App() {
   const [presetActionMenu, setPresetActionMenu] = useState<{ id: string; top: number; left: number } | null>(null);
   const [deleteConfirmConfig, setDeleteConfirmConfig] = useState<SavedConfig | null>(null);
   const [isPdfOpen, setIsPdfOpen] = useState(false);
+  const [isHelpOpen, setIsHelpOpen] = useState(false);
   const [installPromptMode, setInstallPromptMode] = useState<'desktop' | 'android' | 'ios' | null>(null);
   const [deferredInstallPrompt, setDeferredInstallPrompt] = useState<DeferredInstallPromptEvent | null>(null);
 
@@ -1466,6 +1467,15 @@ function App() {
     setIsPdfOpen(false);
   }, []);
 
+  const handleOpenHelp = (e?: React.MouseEvent) => {
+    if (checkInteractionLock(e)) return;
+    setIsHelpOpen(true);
+  };
+
+  const handleCloseHelp = useCallback(() => {
+    setIsHelpOpen(false);
+  }, []);
+
   useEffect(() => {
     if (!Capacitor.isNativePlatform()) return;
 
@@ -1499,6 +1509,10 @@ function App() {
         setIsPdfOpen(false);
         return;
       }
+      if (isHelpOpen) {
+        setIsHelpOpen(false);
+        return;
+      }
       if (isSidebarOpen) {
         setIsSidebarOpen(false);
         return;
@@ -1522,7 +1536,7 @@ function App() {
       active = false;
       listenerHandle?.remove();
     };
-  }, [deleteConfirmConfig, isCreatePresetModalOpen, presetActionMenu, isLangMenuOpen, isPdfOpen, isSidebarOpen]);
+  }, [deleteConfirmConfig, isCreatePresetModalOpen, presetActionMenu, isLangMenuOpen, isPdfOpen, isHelpOpen, isSidebarOpen]);
 
   const getLangName = (l: string) => {
     switch(l) {
@@ -2093,6 +2107,9 @@ function App() {
               isPdfOpen={isPdfOpen}
               onOpenPdf={handleOpenPdf}
               onClosePdf={handleClosePdf}
+              isHelpOpen={isHelpOpen}
+              onOpenHelp={() => handleOpenHelp()}
+              onCloseHelp={handleCloseHelp}
             />
         </div>
         </div>
@@ -2235,6 +2252,15 @@ function App() {
       {/* RIGHT TOP CONTROLS: Dark Mode + Language */}
       {/* Increased z-index to 60 to stay above canvas interaction when locked */}
       <div className={`fixed top-14 right-4 md:top-6 md:right-6 z-[60] flex items-center gap-3 transition-opacity duration-300 ${overlayControlHidden ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
+        <button
+            type="button"
+            onClick={handleOpenHelp}
+            title={t.help.open}
+            className={`flex items-center justify-center w-9 h-9 md:w-11 md:h-11 bg-white/70 dark:bg-slate-900/60 backdrop-blur-md text-slate-600 dark:text-slate-100 rounded-full border border-slate-200/60 dark:border-slate-700/60 transition-all active:scale-95 shadow-sm ${toolButtonHoverClass}`}
+        >
+            <HelpCircle size={16} />
+            <span className="sr-only">{t.help.open}</span>
+        </button>
         {/* Dark Mode Toggle */}
         <button 
             onClick={toggleDarkMode}

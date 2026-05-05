@@ -323,6 +323,13 @@ export interface Translation {
     sidebarTitle: string;
     sidebarBody: string;
   };
+  help: {
+    title: string;
+    open: string;
+    close: string;
+    contents: string;
+    loading: string;
+  };
   installPrompt: {
     desktopTitle: string;
     desktopBody: string;
@@ -364,6 +371,7 @@ export interface Translation {
     links: string;        
     github: string;       
     report: string;       
+    help: string;
     androidApk: string;
     exportPdf: string;
     exportFailed: string;

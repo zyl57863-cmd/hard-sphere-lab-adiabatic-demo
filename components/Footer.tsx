@@ -1,8 +1,9 @@
 import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { LanguageCode, Translation } from '../types';
-import { Github, FileText, Mail, GraduationCap, Sparkles, Check, User, Download } from 'lucide-react';
+import { Github, FileText, Mail, GraduationCap, Sparkles, Check, User, Download, HelpCircle } from 'lucide-react';
 
 const PdfModal = lazy(() => import('./PdfModal'));
+const HelpGuideModal = lazy(() => import('./HelpGuideModal'));
 
 interface FooterProps {
   t: Translation;
@@ -13,12 +14,23 @@ interface FooterProps {
   isPdfOpen: boolean;
   onOpenPdf: () => void;
   onClosePdf: () => void;
+  isHelpOpen: boolean;
+  onOpenHelp: () => void;
+  onCloseHelp: () => void;
 }
 
 const PdfModalFallback = () => (
   <div className="fixed inset-0 z-[200] flex items-center justify-center bg-slate-950/75 backdrop-blur-sm">
     <div className="rounded-panel border border-slate-700 bg-slate-900/90 px-5 py-4 text-sm font-medium text-slate-200 shadow-2xl">
       Loading PDF viewer...
+    </div>
+  </div>
+);
+
+const HelpModalFallback = ({ label }: { label: string }) => (
+  <div className="fixed inset-0 z-[200] flex items-center justify-center bg-slate-950/75 backdrop-blur-sm">
+    <div className="rounded-panel border border-slate-700 bg-slate-900/90 px-5 py-4 text-sm font-medium text-slate-200 shadow-2xl">
+      {label}
     </div>
   </div>
 );
@@ -31,7 +43,10 @@ const Footer: React.FC<FooterProps> = ({
   compactLinks = false,
   isPdfOpen,
   onOpenPdf,
-  onClosePdf
+  onClosePdf,
+  isHelpOpen,
+  onOpenHelp,
+  onCloseHelp
 }) => {
   const [emailCopied, setEmailCopied] = useState(false);
   const [showAndroidApkDownload, setShowAndroidApkDownload] = useState(false);
@@ -50,7 +65,7 @@ const Footer: React.FC<FooterProps> = ({
     ? 'order-last w-full basis-full'
     : 'w-full min-w-0 flex-[0.8_1_200px] sm:min-w-[180px] sm:max-w-[260px]';
   const linksListClass = compactLinks
-    ? 'grid gap-3 sm:grid-cols-3'
+    ? 'grid gap-3 sm:grid-cols-2 lg:grid-cols-4'
     : 'flex flex-col gap-2';
   const linkItemClass = compactLinks
     ? `group flex min-h-[56px] items-center gap-3 rounded-panel border border-slate-700/50 bg-slate-800/30 px-4 py-3 text-sm text-slate-300 transition-all ${compactLinkCardClass}`
@@ -136,6 +151,11 @@ const Footer: React.FC<FooterProps> = ({
   const handleOpenPdf = (e: React.MouseEvent) => {
     e.preventDefault();
     onOpenPdf();
+  };
+
+  const handleOpenHelp = (e: React.MouseEvent) => {
+    e.preventDefault();
+    onOpenHelp();
   };
 
   const headerStyle = isEnglishUI
@@ -250,6 +270,15 @@ const Footer: React.FC<FooterProps> = ({
                   <span>{t.footer.report}</span>
                 </a>
 
+                <a
+                  href="#"
+                  onClick={handleOpenHelp}
+                  className={linkItemClass}
+                >
+                  <HelpCircle size={18} className={`transition-all ${accentHoverClass} ${iconLiftClass}`} />
+                  <span>{t.footer.help}</span>
+                </a>
+
                 {showAndroidApkDownload && (
                   <a
                     href={androidApkPath}
@@ -301,6 +330,19 @@ const Footer: React.FC<FooterProps> = ({
             exportLabel={t.footer.exportPdf}
             exportFailedMessage={t.footer.exportFailed}
             showNotification={showNotification}
+            supportsHover={supportsHover}
+          />
+        </Suspense>
+      )}
+
+      {isHelpOpen && (
+        <Suspense fallback={<HelpModalFallback label={t.help.loading} />}>
+          <HelpGuideModal
+            isOpen={isHelpOpen}
+            onClose={onCloseHelp}
+            title={t.help.title}
+            contentsLabel={t.help.contents}
+            closeLabel={t.help.close}
             supportsHover={supportsHover}
           />
         </Suspense>

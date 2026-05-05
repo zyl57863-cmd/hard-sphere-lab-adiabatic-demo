@@ -237,6 +237,13 @@ export const translations: Record<LanguageCode, Translation> = {
       sidebarTitle: "先从这里开始",
       sidebarBody: "点击按钮展开设置，或直接开始模拟。"
     },
+    help: {
+      title: "帮助文档",
+      open: "打开帮助文档",
+      close: "关闭帮助文档",
+      contents: "目录",
+      loading: "正在加载帮助文档..."
+    },
     installPrompt: {
       desktopTitle: "安装 HSS 应用",
       desktopBody: "将 HSS 作为桌面应用安装，后续可更快打开并获得更沉浸的使用体验。",
@@ -278,6 +285,7 @@ export const translations: Record<LanguageCode, Translation> = {
       links: "相关链接",
       github: "GitHub 仓库",
       report: "查看报告 (PDF)",
+      help: "帮助文档",
       androidApk: "下载 Android APK",
       exportPdf: "导出 PDF",
       exportFailed: "PDF 导出失败",
@@ -527,6 +535,13 @@ export const translations: Record<LanguageCode, Translation> = {
       sidebarTitle: "先從這裡開始",
       sidebarBody: "點擊按鈕展開設置，或直接開始模擬。"
     },
+    help: {
+      title: "說明文件",
+      open: "開啟說明文件",
+      close: "關閉說明文件",
+      contents: "目錄",
+      loading: "正在載入說明文件..."
+    },
     installPrompt: {
       desktopTitle: "安裝 HSS 應用",
       desktopBody: "將 HSS 作為桌面應用安裝，之後可更快開啟並獲得更沉浸的使用體驗。",
@@ -568,6 +583,7 @@ export const translations: Record<LanguageCode, Translation> = {
       links: "相關連結",
       github: "GitHub 倉庫",
       report: "查看報告 (PDF)",
+      help: "說明文件",
       androidApk: "下載 Android APK",
       exportPdf: "匯出 PDF",
       exportFailed: "PDF 匯出失敗",
@@ -817,6 +833,13 @@ export const translations: Record<LanguageCode, Translation> = {
       sidebarTitle: "Start here",
       sidebarBody: "Open settings or start the simulation."
     },
+    help: {
+      title: "Help Guide",
+      open: "Open help guide",
+      close: "Close help guide",
+      contents: "Contents",
+      loading: "Loading help guide..."
+    },
     installPrompt: {
       desktopTitle: "Install HSS",
       desktopBody: "Install HSS as a desktop app for faster launching and a more focused full-window experience.",
@@ -858,6 +881,7 @@ export const translations: Record<LanguageCode, Translation> = {
       links: "Links",
       github: "GitHub Repo",
       report: "View Report (PDF)",
+      help: "Help Guide",
       androidApk: "Download Android APK",
       exportPdf: "Export PDF",
       exportFailed: "PDF export failed",
